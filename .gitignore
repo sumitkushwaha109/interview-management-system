@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+
+# Env files
+.env
+backend/.env
+
+# Django
+media/
+staticfiles/
+
+# Node
+node_modules/
+dist/
+
+# OS
+.DS_Store
