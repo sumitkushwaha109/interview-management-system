@@ -1,38 +1,105 @@
-# frontend
+# Frontend (Vue 3)
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 single-page application for Interview Management System.
 
-## Recommended IDE Setup
+---
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+# ⚙ Tech Stack
 
-## Recommended Browser Setup
+* Vue 3 (Composition API)
+* Vue Router
+* Axios
+* Lodash Debounce
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+---
 
-## Customize configuration
+# 📦 Setup
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## 1 Install Dependencies
 
-## Project Setup
-
-```sh
+```
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+---
 
-```sh
+## 2 Start Development Server
+
+```
 npm run dev
 ```
 
-### Compile and Minify for Production
+Application runs at:
 
-```sh
+```
+http://localhost:5173
+```
+
+---
+
+# 🚀 Features
+
+* Interview Dashboard
+* Create / Update / Delete interviews
+* Resume upload support
+* Debounced search
+* Reactive form validation
+* Custom confirmation modal for delete
+* JWT auto refresh using Axios interceptors
+
+---
+
+# 🔐 Authentication
+
+JWT tokens stored in local storage.
+
+Axios interceptor automatically:
+
+* attaches access token
+* refreshes token on expiry
+* retries failed requests
+
+---
+
+# 📡 API Configuration
+
+API base URL configured in:
+
+```
+src/services/api.js
+```
+
+Example:
+
+```
+http://127.0.0.1:8000/api/
+```
+
+---
+
+# 📁 Folder Structure
+
+```
+src
+│
+├── components
+├── pages
+├── router
+├── services
+│   └── api.js
+└── App.vue
+```
+
+---
+
+# 🏗 Build Production
+
+```
 npm run build
+```
+
+This creates optimized production build in:
+
+```
+dist/
 ```

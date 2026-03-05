@@ -1,223 +1,117 @@
 # Interview Management System
 
-A full-stack production-style Interview Scheduling and Management System built using:
+A **full-stack Interview Scheduling and Management System** built using **Vue 3 + Django REST Framework**.
 
-- Vue 3 (Composition API)
-- Django REST Framework
-- PostgreSQL
-- JWT Authentication (Auto Refresh)
-- Celery + Redis (Async Tasks)
-- File Upload Support
-- Environment-based Configuration
+This project demonstrates a modern full-stack architecture including:
 
-This project demonstrates modern full-stack architecture with clean separation of concerns, background processing, and secure authentication handling.
+* Vue reactive UI
+* REST APIs using Django
+* PostgreSQL database
+* JWT Authentication with auto refresh
+* Async background tasks using Celery
+* Redis as message broker
+* File upload support
+* Environment-based configuration
+
+The system allows users to manage interviews, upload resumes, and process background jobs for notifications and overdue interview updates.
 
 ---
 
-# 🚀 Project Overview
+# 🚀 Features
 
-The system allows authenticated users to:
-
-- Create interviews
-- Update interview details
-- Upload resumes (PDF / Image)
-- Delete interviews with custom confirmation modal
-- Search interviews with debounced API calls
-- Automatically refresh expired JWT tokens
-- Run background tasks via Celery
-- Automatically update overdue interviews
+* Secure JWT Authentication
+* Interview CRUD operations
+* Candidate phone number validation
+* Resume upload support
+* Debounced search
+* Custom delete confirmation modal
+* Background tasks with Celery
+* Periodic tasks using Celery Beat
+* Environment variable configuration
+* Axios interceptor for automatic token refresh
 
 ---
 
 # 🧱 Tech Stack
 
 ## Frontend
-- Vue 3 (Composition API)
-- Vue Router
-- Axios (with interceptors)
-- Debounced Search
-- Reactive Form Validation
-- Custom UI Modals
+
+* Vue 3 (Composition API)
+* Vue Router
+* Axios
+* Lodash Debounce
+* Reactive Form Validation
 
 ## Backend
-- Django
-- Django REST Framework
-- PostgreSQL
-- JWT (SimpleJWT)
-- Celery (Async tasks)
-- Redis (Broker & Result backend)
+
+* Django
+* Django REST Framework
+* PostgreSQL
+* JWT Authentication (SimpleJWT)
+* Celery
+* Redis
 
 ---
 
-# 🏗 Architecture
+# 🏗 System Architecture
 
-Frontend (Vue SPA)
-        ↓
-REST API (Django DRF)
-        ↓
+Vue Frontend
+↓
+Django REST API
+↓
 PostgreSQL Database
-        ↓
-Celery Worker (Async)
-        ↓
+↓
+Celery Worker (Async Processing)
+↓
 Redis (Broker)
 
 ---
 
-# 🔐 Authentication Flow
+# 📁 Project Structure
 
-- Login returns:
-  - Access Token (short lifetime)
-  - Refresh Token (long lifetime)
-
-- Axios interceptor:
-  - Automatically attaches access token
-  - On 401 → calls refresh endpoint
-  - Updates token
-  - Retries failed request
-
-This prevents forced logout on token expiry.
-
----
-
-# ⚙ Backend Features
-
-## 1️⃣ Interview Model
-
-Fields:
-
-- Candidate Name
-- Phone Number (validated)
-- Title
-- Description
-- Status
-- Schedule Date
-- Resume Upload
-- User (ForeignKey)
-- Created At
-
-Phone number validated at serializer level.
+```
+interview-management-system
+│
+├── backend
+│   ├── config
+│   ├── tasks
+│   ├── manage.py
+│   └── README.md
+│
+├── frontend
+│   ├── src
+│   └── README.md
+│
+└── README.md
+```
 
 ---
 
-## 2️⃣ JWT Authentication
+# ⚡ Quick Start
 
-Implemented using Django SimpleJWT.
+Clone repository
 
-Features:
+```
+git clone https://github.com/<your-username>/interview-management-system.git
+cd interview-management-system
+```
 
-- Access token expiry handling
-- Refresh token rotation
-- Secure endpoint protection
-- Auto refresh from frontend
+Run backend → see
 
----
+```
+backend/README.md
+```
 
-## 3️⃣ Celery Integration
+Run frontend → see
 
-Async tasks implemented:
-
-### On Interview Creation
-- Background notification task triggered
-- Simulated heavy processing
-
-### Periodic Task (Celery Beat)
-- Checks overdue interviews
-- Automatically updates status
-
-Demonstrates:
-- Async processing
-- Background scheduling
-- Separation of concerns
+```
+frontend/README.md
+```
 
 ---
 
-## 4️⃣ File Upload
+# 👨‍💻 Author
 
-- Resume upload using FileField
-- Multipart form handling
-- Resume URL exposed via serializer
-- Media configuration enabled
+**Sumit Kushwaha**
 
----
-
-## 5️⃣ Environment Configuration
-
-Sensitive data moved to `.env` file.
-
-Example variables:
-
-- SECRET_KEY
-- DB Credentials
-- JWT lifetime
-- Redis URL
-
-`.env` excluded via `.gitignore`.
-
-`.env.example` provided for setup guidance.
-
----
-
-# 🎨 Frontend Features
-
-## 1️⃣ Modern Dashboard UI
-
-- Clean table layout
-- Status badges
-- Loading states
-- Toast notifications
-
----
-
-## 2️⃣ Reactive Validation
-
-- Inline error messages
-- Red border invalid fields
-- Disabled save button
-- Prevents unnecessary API calls
-
----
-
-## 3️⃣ Debounced Search
-
-Implemented using lodash debounce.
-
-Prevents excessive API calls while typing.
-
----
-
-## 4️⃣ Custom Delete Modal
-
-Replaced browser confirm with:
-
-- Animated modal
-- Loading state
-- Safe confirmation
-
----
-
-# 🗄 Database
-
-- PostgreSQL
-- Managed via Django ORM
-- No raw SQL
-- No stored procedures
-- Migration-driven schema
-
----
-
-# 🔄 Async Flow Example
-
-1. User creates interview
-2. Backend saves record
-3. Celery task triggered
-4. Worker processes notification
-5. Periodic scheduler checks overdue interviews
-
----
-
-# 📦 Setup Instructions
-
-## Backend Setup
-
-1. Create virtual environment
-2. Install dependencies
+Full Stack Python Developer
